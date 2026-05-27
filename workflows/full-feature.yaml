@@ -1,0 +1,67 @@
+name: 完整功能开发
+description: 从需求到上线的全流程，涵盖产品、架构、开发、测试、审查、验证
+version: "1.0"
+
+roles:
+  - name: 产品经理
+    skill: brainstorming
+    description: 需求分析和设计规范
+    output: requirements.md
+    config:
+      focus: 用户场景和验收标准
+
+  - name: 架构师
+    skill: writing-plans
+    description: 将需求拆解为实现计划
+    input: requirements.md
+    output: plan.md
+    config:
+      focus: 技术方案和模块划分
+
+  - name: 开发者
+    skill: executing-plans
+    description: 按计划实现代码
+    input: plan.md
+    output: code
+    config:
+      verify_each_step: true
+
+  - name: 测试工程师
+    skill: test-driven-development
+    description: 编写和运行测试
+    input: code
+    output: tests
+    config:
+      coverage_threshold: 80
+
+  - name: 审查员
+    skill: requesting-code-review
+    description: 代码质量审查
+    input: code
+    output: review.md
+    config:
+      dimensions:
+        - 正确性
+        - 安全性
+        - 性能
+        - 可读性
+
+  - name: 验证工程师
+    skill: verification-before-completion
+    description: 最终验证
+    input:
+      - code
+      - tests
+    output: verification.md
+    config:
+      run_full_test_suite: true
+
+strategy:
+  parallel: false
+  fail_fast: true
+  retry_on_failure: false
+
+config:
+  workspace: ./workflow-output
+  log_level: info
+  cleanup_on_failure: false

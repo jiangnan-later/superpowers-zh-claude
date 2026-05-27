@@ -1,0 +1,40 @@
+name: 紧急修复
+description: 快速修复生产问题，最小化流程
+version: "1.0"
+
+roles:
+  - name: 调试工程师
+    skill: systematic-debugging
+    description: 定位和分析问题根因
+    output: diagnosis.md
+    config:
+      focus: 根因分析
+      max_hypotheses: 3
+
+  - name: 修复开发者
+    skill: executing-plans
+    description: 实施最小修复
+    input: diagnosis.md
+    output: fix
+    config:
+      minimal_change: true
+      skip_refactor: true
+
+  - name: 验证工程师
+    skill: verification-before-completion
+    description: 验证修复有效且无副作用
+    input: fix
+    output: verification.md
+    config:
+      regression_test: true
+      check_side_effects: true
+
+strategy:
+  parallel: false
+  fail_fast: true
+  retry_on_failure: false
+
+config:
+  workspace: ./hotfix-output
+  log_level: info
+  time_limit: 30m

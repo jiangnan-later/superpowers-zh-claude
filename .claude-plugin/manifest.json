@@ -1,0 +1,45 @@
+{
+  "name": "superpowers-zh",
+  "version": "1.0.0",
+  "description": "AI 编程超能力 · 中文增强版 — 多 Agent 协作框架",
+  "author": "",
+  "license": "MIT",
+  "repository": "",
+  "keywords": [
+    "ai",
+    "agent",
+    "multi-agent",
+    "skills",
+    "workflow",
+    "tdd",
+    "code-review",
+    "chinese"
+  ],
+  "capabilities": {
+    "skills": 20,
+    "workflows": 4,
+    "hooks": true,
+    "multi_tool": true
+  },
+  "entry_point": "bin/superpowers-zh.js",
+  "install_command": "npx superpowers-zh",
+  "uninstall_command": "npx superpowers-zh uninstall",
+  "supported_tools": [
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "kiro",
+    "gemini-cli",
+    "codex-cli",
+    "vscode-copilot"
+  ],
+  "files": [
+    "skills/",
+    "workflows/",
+    "hooks/",
+    "bin/",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "AGENTS.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "superpowers-zh",
+  "version": "1.0.0",
+  "description": "AI 编程超能力 · 中文增强版 — 多 Agent 协作框架",
+  "type": "cursor-plugin",
+  "entry_point": "skills/",
+  "capabilities": {
+    "skills": true,
+    "workflows": true,
+    "rules": true
+  },
+  "install": {
+    "copy_to": ".cursor/skills/",
+    "rules_file": ".cursor/rules/superpowers-zh.mdc"
+  }
+}

@@ -1,0 +1,40 @@
+name: 示例工作流
+description: 展示工作流格式的示例文件
+version: "1.0"
+
+# 这是一个示例工作流，展示 YAML 工作流的完整格式
+# 使用方法：/workflow example
+
+roles:
+  - name: 分析师
+    skill: brainstorming
+    description: 分析需求
+    output: analysis.md
+    config:
+      # 角色特定配置
+      max_options: 3
+
+  - name: 规划者
+    skill: writing-plans
+    description: 制定计划
+    input: analysis.md
+    output: plan.md
+
+  - name: 执行者
+    skill: executing-plans
+    description: 执行计划
+    input: plan.md
+    output: result.md
+
+# 执行策略
+strategy:
+  parallel: false      # 串行执行（角色之间有依赖）
+  fail_fast: true      # 任一角色失败则停止
+  retry_on_failure: false
+
+# 全局配置
+config:
+  workspace: ./example-output
+  log_level: debug     # debug | info | warn | error
+  cleanup_on_failure: true
+  max_execution_time: 60m

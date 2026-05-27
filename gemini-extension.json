@@ -1,0 +1,37 @@
+{
+  "name": "superpowers-zh",
+  "version": "1.0.0",
+  "description": "AI 编程超能力 · 中文增强版 — 多 Agent 协作框架",
+  "type": "gemini-extension",
+  "entry_point": "skills/",
+  "capabilities": {
+    "skills": 20,
+    "workflows": 4
+  },
+  "install": {
+    "copy_to": ".gemini/skills/",
+    "bootstrap_file": "GEMINI.md"
+  },
+  "skills": [
+    "brainstorming",
+    "writing-plans",
+    "executing-plans",
+    "test-driven-development",
+    "systematic-debugging",
+    "requesting-code-review",
+    "receiving-code-review",
+    "verification-before-completion",
+    "dispatching-parallel-agents",
+    "subagent-driven-development",
+    "using-git-worktrees",
+    "finishing-a-development-branch",
+    "writing-skills",
+    "using-superpowers",
+    "chinese-code-review",
+    "chinese-git-workflow",
+    "chinese-documentation",
+    "chinese-commit-conventions",
+    "mcp-builder",
+    "workflow-runner"
+  ]
+}

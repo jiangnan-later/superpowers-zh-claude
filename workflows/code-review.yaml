@@ -1,0 +1,43 @@
+name: 代码审查
+description: 独立的代码审查流程
+version: "1.0"
+
+roles:
+  - name: 审查员
+    skill: requesting-code-review
+    description: 执行代码审查
+    output: review.md
+    config:
+      dimensions:
+        - 正确性
+        - 安全性
+        - 性能
+        - 可读性
+        - 测试覆盖
+
+  - name: 修复开发者
+    skill: receiving-code-review
+    description: 处理审查反馈
+    input: review.md
+    output: fixes
+    config:
+      fix_all_critical: true
+      consider_suggestions: true
+
+  - name: 验证工程师
+    skill: verification-before-completion
+    description: 验证修复
+    input: fixes
+    output: verification.md
+    config:
+      run_tests: true
+      check_lint: true
+
+strategy:
+  parallel: false
+  fail_fast: false
+  retry_on_failure: true
+
+config:
+  workspace: ./review-output
+  log_level: info
